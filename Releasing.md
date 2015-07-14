@@ -11,6 +11,8 @@ http://peterdowns.com/posts/first-time-with-pypi.html
 pip install pypandoc
 ```
 
+## Procedure
+
 1. Confirm the version number is sane: `grep version= setup.py`
 1. Ensure the working directory is clean: `git status`
 1. Build the egg: 
