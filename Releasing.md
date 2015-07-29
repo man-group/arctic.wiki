@@ -22,5 +22,5 @@ pip install pypandoc
 1. Register the egg: `python setup.py register -r pypi`
 1. Upload the source-dist: `python setup.py sdist upload -r pypi`
 1. Upload the egg: `python setup.py build bdist_egg upload -r pypi`
-1. Tag the package: `git tag -v v1.0.0 -m "Tagging v1.0.0" && git push --tags`
+1. Tag the package: `git tag v1.0.0 -m "Tagging v1.0.0" && git push --tags`
 1. Update the version number in setup.py and push to master
