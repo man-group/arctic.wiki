@@ -7,3 +7,4 @@ Are you using Arctic?  If so, please do let us know.
  * [Numeric](https://www.numeric.com/) 
  * [GLG](https://www.glgpartners.com/) 
  * [FRM](https://www.frmhedge.com/)
+* 7 Chord, LLC
