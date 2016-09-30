@@ -316,7 +316,7 @@ date       id
 
 # Other Chunkstore Operations
 Other methods on Chunkstore include:
-   * `list_symbols()
+   * `list_symbols()`
    * `get_info(symbol)`
    * `get_chunk_ranges(self, symbol, chunk_range=None, reverse=False)`
    * `iterator(self, symbol, chunk_range=None)`
