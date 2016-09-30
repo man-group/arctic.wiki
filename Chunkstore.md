@@ -361,7 +361,7 @@ list(lib.get_chunk_ranges('new_name'))
 
 ```
 
-The two iterator methods also produce generators that allow you to traverse the entire symbol, one chunk at a time. Both take an optional argument, chunk_range that allows you to subset the chunks that the generator will traverse. `iterator` goes in order from start to end, reverse iterator goes from end to start.
+The two iterator methods also produce generators that allow you to traverse the entire symbol, one chunk at a time. Both take an optional argument, chunk_range that allows you to subset the chunks that the generator will traverse. `iterator` goes in order from start to end, `reverse iterator` goes from end to start.
 
 ```
 
