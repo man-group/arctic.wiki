@@ -178,3 +178,30 @@ date       id
 2016-01-02 1    200
 2016-01-03 1    300
 ````
+
+Lets try that again,  but update with different data
+
+````
+lib.read('test')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+
+
+df2 = DataFrame(data={'data': [15]},
+                index=MultiIndex.from_tuples([(dt(2016, 1, 15), 1)],
+                                             names=['date', 'id']))
+lib.update('test', df2)
+lib.read('test')
+
+[OUT]
+
+               data
+date       id      
+2016-01-15 1     15
+````
