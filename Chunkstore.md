@@ -205,3 +205,10 @@ lib.read('test')
 date       id      
 2016-01-15 1     15
 ````
+
+In its most basic form, ````update```` replaces chunks in Mongo with chunks in the new data. All the old chunks are deleted and replaced.
+
+Let's take a look at the arguments that ````append```` and ````update```` take.
+
+append: ````symbol, item````
+update:  ````symbol, item, chunk_range=None, upsert=False, **kwargs````
