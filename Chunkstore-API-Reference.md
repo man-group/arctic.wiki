@@ -96,3 +96,32 @@ Example usage:
 25    73 2012-09-26
 
 ```
+
+# [Delete](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L102)
+```
+delete(self, symbol, chunk_range=None)
+    Delete all chunks for a symbol, or optionally, chunks within a range
+    
+    Parameters
+    ----------
+    symbol : str
+        symbol name for the item
+    chunk_range: range object
+        a date range to delete
+```
+Example usage:
+
+```
+>>> lib.read('test')
+               data
+date       id      
+2016-01-01 1    100
+2016-01-03 1    300
+
+>>> lib.delete('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'))
+>>> lib.read('test')
+               data
+date       id      
+2016-01-03 1    300
+
+```
