@@ -347,3 +347,39 @@ lib.get_info('new_name')
  'serializer': u'FrameToArray'}
 
 ```
+
+`chunk_count` is the number of chunks in MongoDB, `len` is the number of rows in the dataframe, and `metadata` contains the column information. The rest of the keys should be self explanatory.
+
+`get_chunk_ranges` returns a generator that produces all the chunk_ranges for the symbol. You can use the optional argument `chunk_rage` to subset the data, and `reverse` to produce the list in reverse order.
+
+```
+list(lib.get_chunk_ranges('new_name'))
+
+[OUT]
+
+[('2016-01-01', '2016-01-01'), ('2016-01-03', '2016-01-03')]
+
+```
+
+The two iterator methods also produce generators that allow you to traverse the entire symbol, one chunk at a time. Both take an optional argument, chunk_range that allows you to subset the chunks that the generator will traverse. `iterator` goes in order from start to end, reverse iterator goes from end to start.
+
+```
+
+for chunk in lib.reverse_iterator('new_name'):
+    print("Chunk is: ")
+    print(chunk)
+
+[OUT]
+
+Chunk is:
+               data
+date       id      
+2016-01-03 1    300
+
+Chunk is:
+               data
+date       id      
+2016-01-01 1    100
+
+```
+
