@@ -29,19 +29,17 @@ At this point you have an empty Chunkstore library. You can write data to it sev
 
 
 ```
-from pandas import DataFrame, MultiIndex
-from datetime import datetime as dt
+>>> from pandas import DataFrame, MultiIndex
+>>> from datetime import datetime as dt
 
 
- df = DataFrame(data={'data': [1, 2, 3]},
-                      index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
-                                                    (dt(2016, 1, 2), 1),
-                                                    (dt(2016, 1, 3), 1)],
-                                                   names=['date', 'id']))
-lib.write('test', df)
-lib.read('test')
-
-[OUT]
+>>> df = DataFrame(data={'data': [1, 2, 3]},
+                   index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                                 (dt(2016, 1, 2), 1),
+                                                 (dt(2016, 1, 3), 1)],
+                                                names=['date', 'id']))
+>>> lib.write('test', df)
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1      1
@@ -49,23 +47,20 @@ date       id
 2016-01-03 1      3
 
 
-df = DataFrame(data={'data': [100, 200, 300]},
-               index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
-                                             (dt(2016, 1, 2), 1),
-                                             (dt(2016, 1, 3), 1)],
-                                            names=['date', 'id']))
+>>> df = DataFrame(data={'data': [100, 200, 300]},
+                   index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                                 (dt(2016, 1, 2), 1),
+                                                 (dt(2016, 1, 3), 1)],
+                                               names=['date', 'id']))
 
-
-
-lib.write('test', df)
-lib.read('test')
-
-[OUT]
+>>> lib.write('test', df)
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1    100
 2016-01-02 1    200
 2016-01-03 1    300
+
 ```
 
 We've also introduced the `read` method here. Read takes the following arguments:
@@ -75,50 +70,43 @@ We've also introduced the `read` method here. Read takes the following arguments
 `symbol` is the key for the data you wish to retrieve, `chunk_range` varies by chunker. For DateRange chunker, the chunk_range can be a Pandas DatetimeIndex or it can be an Arctic [DateRange](https://github.com/manahl/arctic/blob/master/arctic/date/_daterange.py#L15) object. DateRange allows you to specify a date range ('2016-01-01', '2016-09-30') with start and end dates, as well as open ended ranges (None, '2016-09-30'). Ranges can be open at either end. A chunk range allows you to limit the data retrieved. Without specifying a chunk_range, you will retrieve all the data for the symbol. `filter_data` is not something you'd commonly want to modify. By default, if you give it a chunk_range you'll ONLY receive data included in that range, even if the range is smaller than a chunk size. `filter_data` tells Chunkstore to filter the data from the chunk(s) by the chunk_range even further (if possible). For example: if data is stored monthly, but you give it a range of a single day, with filter_data enabled, you'll only get the data for that single day. With it disabled, you'll get all the data in the chunks that the chunk_range overlaps.
 
 ```
-df = DataFrame(data={'data': [100, 200, 300]},
-               index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
-                                             (dt(2016, 1, 2), 1),
-                                             (dt(2016, 1, 3), 1)],
-                                            names=['date', 'id']))
+>>> df = DataFrame(data={'data': [100, 200, 300]},
+                   index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                                 (dt(2016, 1, 2), 1),
+                                                 (dt(2016, 1, 3), 1)],
+                                                names=['date', 'id']))
 
 
 
-lib.write('test', df, chunk_size='M')
-lib.read('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'))
-
-[OUT]
+>>> lib.write('test', df, chunk_size='M')
+>>> lib.read('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'))
                data
 date       id      
 2016-01-01 1    100
 
 
-lib.read('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'), filter_data=False)
-
-[out]
+>>> lib.read('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'), filter_data=False)
                data
 date       id      
 2016-01-01 1    100
 2016-01-02 1    200
 2016-01-03 1    300
+
 ```
 
 There are other ways to write data. Chunkstore supports `append` and `update` as well. The main difference between the two is that update is idempotent while append is not. If you continually append the same data N times, you'll get N copies of that data in the dataframe. Append only allows you to add data, it will not modify any data already written. Update is idempotent, and does allow you to modify already written data. Whereas append simply finds a chunk, and adds new data to it, update finds a chunk and replaces data in it with the new data. Let's take a look at some examples.
 
 
 ```
-df = DataFrame(data={'data': [100, 200, 300]},
-               index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
-                                             (dt(2016, 1, 2), 1),
-                                             (dt(2016, 1, 3), 1)],
-                                            names=['date', 'id']))
+>>> df = DataFrame(data={'data': [100, 200, 300]},
+                  index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                                (dt(2016, 1, 2), 1),
+                                                (dt(2016, 1, 3), 1)],
+                                               names=['date', 'id']))
 
 
-
-lib.write('test', df, chunk_size='M')
-lib.read('test')
-
-[OUT]
-
+>>> lib.write('test', df, chunk_size='M')
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1    100
@@ -131,12 +119,9 @@ If we take the above symbol, `test` and append data, we should see the data repl
 
 
 ```
-lib.append('test', df)
-lib.append('test', df)
-lib.read('test')
-
-[OUT]
-
+>>> lib.append('test', df)
+>>> lib.append('test', df)
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1    100
@@ -148,17 +133,15 @@ date       id
 2016-01-03 1    300
            1    300
            1    300
+
 ```
 
 As expected, we have the data from the original write, and then two more copies of the data. If we do the same exercise with update, you'll notice a big difference.
 
 
 ```
-lib.write('test', df, chunk_size='M')
-lib.read('test')
-
-[OUT]
-
+>>> lib.write('test', df, chunk_size='M')
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1    100
@@ -166,26 +149,22 @@ date       id
 2016-01-03 1    300
 
 
-lib.update('test', df)
-lib.update('test', df)
-lib.read('test')
-
-[OUT]
-
+>>> lib.update('test', df)
+>>> lib.update('test', df)
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1    100
 2016-01-02 1    200
 2016-01-03 1    300
+
 ```
 
 Lets try that again,  but update with different data
 
 ```
-lib.read('test')
 
-[OUT]
-
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1    100
@@ -193,17 +172,15 @@ date       id
 2016-01-03 1    300
 
 
-df2 = DataFrame(data={'data': [15]},
-                index=MultiIndex.from_tuples([(dt(2016, 1, 15), 1)],
-                                             names=['date', 'id']))
-lib.update('test', df2)
-lib.read('test')
-
-[OUT]
-
+>>> df2 = DataFrame(data={'data': [15]},
+                   index=MultiIndex.from_tuples([(dt(2016, 1, 15), 1)],
+                                                names=['date', 'id']))
+>>> lib.update('test', df2)
+>>> lib.read('test')
                data
 date       id      
 2016-01-15 1     15
+
 ```
 
 In its most basic form, `update` replaces chunks in Mongo with chunks in the new data. All the old chunks are deleted and replaced.
@@ -219,10 +196,8 @@ Append is quite simple - it takes a symbol name to append to, and item to append
 Update similarly takes a symbol and item, but has several optional arguments. `chunk_range` allows you to subset a part of the chunk to overwrite. In the previous example, we overwrote the entire monthly chunk, but you can overwrite a subset of a chunk with chunk_range.
 
 ```
-lib.read('test')
 
-[OUT]
-
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1    100
@@ -230,16 +205,13 @@ date       id
 2016-01-03 1    300
 
 
-df2 = DataFrame(data={'data': [15]},
-                index=MultiIndex.from_tuples([(dt(2016, 1, 2), 1)],
-                                             names=['date', 'id']))
+>>> df2 = DataFrame(data={'data': [15]},
+                    index=MultiIndex.from_tuples([(dt(2016, 1, 2), 1)],
+                                                 names=['date', 'id']))
 
 
-lib.update('test', df2, chunk_range=pd.date_range('2016-01-02', '2016-01-03'))
-lib.read('test')
-
-[OUT]
-
+>>> lib.update('test', df2, chunk_range=pd.date_range('2016-01-02', '2016-01-03'))
+>>> lib.read('test')
                data
 date       id      
 2016-01-01 1    100
@@ -258,18 +230,15 @@ The other optional arguments, `upsert` and `**kwargs` are only used when `upsert
 You can also `delete` and `rename` symbols in Chunkstore. `rename` works as you might expect - You give it a symbol name that you want to rename, and you give it the new symbol name.
 
 ```
-lib.rename('test', 'new_name')
-lib.read('new_name')
-
-[OUT]
-
+>>> lib.rename('test', 'new_name')
+>>> lib.read('new_name')
                data
 date       id      
 2016-01-01 1    100
 2016-01-02 1     15
 
 
-lib.read('test')
+>>> lib.read('test')
 ---------------------------------------------------------------------------
 NoDataFoundException                      
 Traceback (most recent call last)
@@ -283,17 +252,15 @@ arctic/chunkstore/chunkstore.py in read(self, symbol, chunk_range, filter_data, 
     203         spec = {SYMBOL: symbol,
 
 NoDataFoundException: No data found for test
+
 ```
 
 Once a symbol is renamed, the old symbol ceases to exist. Delete also works as you might expect, except it also allows you to delete data within a chunk_range as opposed to deleting an entire symbol.
 
 ```
-lib.delete('new_name')
-lib.write('new_name', df)
-lib.read('new_name')
-
-[OUT]
-
+>>> lib.delete('new_name')
+>>> lib.write('new_name', df)
+>>> lib.read('new_name')
                data
 date       id      
 2016-01-01 1    100
@@ -301,11 +268,8 @@ date       id
 2016-01-03 1    300
 
 
-lib.delete('new_name', pd.date_range('2016-01-02', '2016-01-02'))
-lib.read('new_name')
-
-[OUT]
-
+>>> lib.delete('new_name', pd.date_range('2016-01-02', '2016-01-02'))
+>>> lib.read('new_name')
                data
 date       id      
 2016-01-01 1    100
@@ -325,9 +289,7 @@ Other methods on Chunkstore include:
 `list_symbols` list all the symbols in the current library.
 
 ```
- lib.list_symbols()
-
-[OUT]
+>>> lib.list_symbols()
 [u'new_name']
 
 ```
@@ -335,10 +297,7 @@ Other methods on Chunkstore include:
 `get_info` returns a dictionary of metadata and information about the symbol, without having to read back any of the chunked data.
 
 ```
-lib.get_info('new_name')
-
-[OUT]
-
+>>> lib.get_info('new_name')
 {'chunk_count': 2,
  'chunk_size': u'D',
  'chunker': u'date',
@@ -353,10 +312,7 @@ lib.get_info('new_name')
 `get_chunk_ranges` returns a generator that produces all the chunk_ranges for the symbol. You can use the optional argument `chunk_rage` to subset the data, and `reverse` to produce the list in reverse order.
 
 ```
-list(lib.get_chunk_ranges('new_name'))
-
-[OUT]
-
+>>> list(lib.get_chunk_ranges('new_name'))
 [('2016-01-01', '2016-01-01'), ('2016-01-03', '2016-01-03')]
 
 ```
@@ -365,11 +321,9 @@ The two iterator methods also produce generators that allow you to traverse the 
 
 ```
 
-for chunk in lib.reverse_iterator('new_name'):
-    print("Chunk is: ")
-    print(chunk)
-
-[OUT]
+>>> for chunk in lib.reverse_iterator('new_name'):
+        print("Chunk is: ")
+        print(chunk)
 
 Chunk is:
                data
