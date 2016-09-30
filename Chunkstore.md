@@ -216,4 +216,35 @@ Append is quite simple - it takes a symbol name to append to, and item to append
 
 `update: symbol, item, chunk_range=None, upsert=False, **kwargs`
 
-Update similarly takes a symbol and item, but has several optional arguments. `chunk_range`
+Update similarly takes a symbol and item, but has several optional arguments. `chunk_range` allows you to subset a part of the chunk to overwrite. In the previous example, we overwrote the entire monthly chunk, but you can overwrite a subset of a chunk with chunk_range.
+
+```
+lib.read('test')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+
+
+df2 = DataFrame(data={'data': [15]},
+                index=MultiIndex.from_tuples([(dt(2016, 1, 2), 1)],
+                                             names=['date', 'id']))
+
+
+lib.update('test', df2, chunk_range=pd.date_range('2016-01-02', '2016-01-03'))
+lib.read('test')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1     15
+
+```
+
+Note that the `chunk_range` specified on the update did not match all the datetimeindex of `df2`. We essentially are telling Chunkstore to replace all the data in `chunk_range` with the data in `df2`.
