@@ -310,4 +310,14 @@ lib.read('new_name')
 date       id      
 2016-01-01 1    100
 2016-01-03 1    300
+
 ```
+
+
+# Other Chunkstore Operations
+Other methods on Chunkstore include:
+   * `list_symbols()
+   * `get_info(symbol)`
+   * `get_chunk_ranges(self, symbol, chunk_range=None, reverse=False)`
+   * `iterator(self, symbol, chunk_range=None)`
+   * `reverse_iterator(self, symbol, chunk_range=None)`
