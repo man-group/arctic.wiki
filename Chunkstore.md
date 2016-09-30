@@ -211,4 +211,7 @@ In its most basic form, ````update```` replaces chunks in Mongo with chunks in t
 Let's take a look at the arguments that ````append```` and ````update```` take.
 
 ````append: symbol, item````
+
+Append is quite simple - it takes a symbol name to append to, and item to append.
+
 ````update: symbol, item, chunk_range=None, upsert=False, **kwargs````
