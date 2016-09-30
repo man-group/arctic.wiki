@@ -101,3 +101,80 @@ date       id
 2016-01-02 1    200
 2016-01-03 1    300
 ````
+
+There are other ways to write data. Chunkstore supports ````append```` and ````update```` as well. The main difference between the two is that update is idempotent while append is not. If you continually append the same data N times, you'll get N copies of that data in the dataframe. Append only allows you to add data, it will not modify any data already written. Update is idempotent, and does allow you to modify already written data. Whereas append simply finds a chunk, and adds new data to it, update finds a chunk and replaces data in it with the new data. Let's take a look at some examples.
+
+
+````
+df = DataFrame(data={'data': [100, 200, 300]},
+               index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                             (dt(2016, 1, 2), 1),
+                                             (dt(2016, 1, 3), 1)],
+                                            names=['date', 'id']))
+
+
+
+lib.write('test', df, chunk_size='M')
+lib.read('test')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+
+````
+
+If we take the above symbol, ````test```` and append data, we should see the data replicated as many times as we append
+
+
+````
+lib.append('test', df)
+lib.append('test', df)
+lib.read('test')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+           1    100
+           1    100
+2016-01-02 1    200
+           1    200
+           1    200
+2016-01-03 1    300
+           1    300
+           1    300
+````
+
+As expected, we have the data from the original write, and then two more copies of the data. If we do the same exercise with update, you'll notice a big difference.
+
+
+````
+lib.write('test', df, chunk_size='M')
+lib.read('test')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+
+
+lib.update('test', df)
+lib.update('test', df)
+lib.read('test')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+````
