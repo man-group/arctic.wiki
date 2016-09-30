@@ -1,1 +1,101 @@
-Chunkstore
+# Chunkstore Overview
+
+Chunkstore serializes and store Pandas Dataframes and Series into user defined chunks in MongoDB. Retrieving specific chunks, or ranges of chunks, is very fast and efficient. Chunkstore is optimized more for reading than for writing, and is ideal for use cases when very large datasets need to be accessed by 'chunk'.
+
+Chunkstore supports pluggable serializers. A Serializer is used to convert the Pandas datatype into something that can be efficiently stored by Mongo. Chunkstore's default serializer is the [FrameConverter](https://github.com/manahl/arctic/blob/master/arctic/serialization/numpy_arrays.py#L22) which works by converting each column in the dataframe to a compressed Numpy array. Columns can be retrieved individually this way, without deserializing the other columns in the dataframe. 
+
+Chunkstore also supports pluggable chunkers. A chunker takes the dataframe and converts it into chunks. Chunks are stored individually in Mongo for easy retrieval by chunk. Chunkstore currently has two chunkers: [DateRange Chunker](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/date_chunker.py) and [PassThrough Chunker](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/passthrough_chunker.py). The DateRange chunker chunks a dataframe by a datetime index or column. Currently it must be called 'date'. It chunks by a period, Daily, Monthly, or Yearly. The data can be retrieved from Mongo for any date range, so for DateRange chunked data, its important that the chunking period (or size) be selected appropriately. If data will frequently be read in daily increments, choosing a Year chunk size doesn't really make sense and will be slower than data access of daily chunked data. The PassThrough chunker simply takes the dataframe and writes it to mongo. It does not chunk the data.
+
+
+# Using Chunkstore
+
+```
+from arctic import CHUNK_STORE, Arctic
+
+a = Arctic(‘localhost’)
+a.initialize_library(‘chunkstore', lib_type=CHUNK_STORE)
+lib = a[‘chunkstore’]
+```
+
+At this point you have an empty Chunkstore library. You can write data to it several ways. The most basic is to use the ```write``` method. [Write](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L230) takes the following arguments:
+
+```symbol, item, chunker=DateChunker(), **kwargs```
+
+````symbol```` is the name that is used to store/retrieve the data in Arctic. ````item```` is the dataframe/series. If you wish to change the chunker type, you can use the keyword arg ````chunker```` to specify a new chunker. Optional keyword args are passed on to the chunker. For the case of DateRange chunker, you can specify a ````chunk_size```` (D, M, or Y).
+
+````write```` is designed to write and replace data. If you write symbol ````test```` with one dataset and write it again with another, the original data will be overwritten.
+
+
+````
+from pandas import DataFrame, MultiIndex
+from datetime import datetime as dt
+
+
+ df = DataFrame(data={'data': [1, 2, 3]},
+                      index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                                    (dt(2016, 1, 2), 1),
+                                                    (dt(2016, 1, 3), 1)],
+                                                   names=['date', 'id']))
+lib.write('test', df)
+lib.read('test')
+
+[OUT]
+               data
+date       id      
+2016-01-01 1      1
+2016-01-02 1      2
+2016-01-03 1      3
+
+
+df = DataFrame(data={'data': [100, 200, 300]},
+               index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                             (dt(2016, 1, 2), 1),
+                                             (dt(2016, 1, 3), 1)],
+                                            names=['date', 'id']))
+
+
+
+lib.write('test', df)
+lib.read('test')
+
+[OUT]
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+````
+
+We've also introduced the ````read```` method here. Read takes the following arguments:
+
+````symbol, chunk_range=None, filter_data=True, **kwargs````
+
+````symbol```` is the key for the data you wish to retrieve, ````chunk_range```` varies by chunker. For DateRange chunker, the chunk_range can be a Pandas DatetimeIndex or it can be an Arctic [DateRange](https://github.com/manahl/arctic/blob/master/arctic/date/_daterange.py#L15) object. DateRange allows you to specify a date range ('2016-01-01', '2016-09-30') with start and end dates, as well as open ended ranges (None, '2016-09-30'). Ranges can be open at either end. A chunk range allows you to limit the data retrieved. Without specifying a chunk_range, you will retrieve all the data for the symbol. ````filter_data```` is not something you'd commonly want to modify. By default, if you give it a chunk_range you'll ONLY receive data included in that range, even if the range is smaller than a chunk size. ````filter_data```` tells Chunkstore to filter the data from the chunk(s) by the chunk_range even further (if possible). For example: if data is stored monthly, but you give it a range of a single day, with filter_data enabled, you'll only get the data for that single day. With it disabled, you'll get all the data in the chunks that the chunk_range overlaps.
+
+````
+df = DataFrame(data={'data': [100, 200, 300]},
+               index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                             (dt(2016, 1, 2), 1),
+                                             (dt(2016, 1, 3), 1)],
+                                            names=['date', 'id']))
+
+
+
+lib.write('test', df, chunk_size='M')
+lib.read('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'))
+
+[OUT]
+               data
+date       id      
+2016-01-01 1    100
+
+
+lib.read('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'), filter_data=False)
+
+[out]
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+````
