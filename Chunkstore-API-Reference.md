@@ -18,3 +18,14 @@ write(self, symbol, item, chunker=DateChunker(), **kwargs)
             used by chunker to break data into discrete chunks.
             see specific chunkers for more information about this param.
 ```
+
+Example usage:
+
+```
+df = DataFrame(data={'data': np.random.randint(0, 100, size=1000), 
+                     'date': [dt(2015, 1, 1)] * 1000
+                    })
+
+lib.write('symbol_name', df)
+
+```
