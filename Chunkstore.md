@@ -28,7 +28,7 @@ At this point you have an empty Chunkstore library. You can write data to it sev
 `write` is designed to write and replace data. If you write symbol `test` with one dataset and write it again with another, the original data will be overwritten.
 
 
-`
+```
 from pandas import DataFrame, MultiIndex
 from datetime import datetime as dt
 
@@ -66,15 +66,15 @@ date       id
 2016-01-01 1    100
 2016-01-02 1    200
 2016-01-03 1    300
-`
+```
 
 We've also introduced the `read` method here. Read takes the following arguments:
 
 `symbol, chunk_range=None, filter_data=True, **kwargs`
 
-`symbol` is the key for the data you wish to retrieve, `chunk_range` varies by chunker. For DateRange chunker, the chunk_range can be a Pandas DatetimeIndex or it can be an Arctic [DateRange](https://github.com/manahl/arctic/blob/master/arctic/date/_daterange.py#L15) object. DateRange allows you to specify a date range ('2016-01-01', '2016-09-30') with start and end dates, as well as open ended ranges (None, '2016-09-30'). Ranges can be open at either end. A chunk range allows you to limit the data retrieved. Without specifying a chunk_range, you will retrieve all the data for the symbol. ````filter_data```` is not something you'd commonly want to modify. By default, if you give it a chunk_range you'll ONLY receive data included in that range, even if the range is smaller than a chunk size. `filter_data` tells Chunkstore to filter the data from the chunk(s) by the chunk_range even further (if possible). For example: if data is stored monthly, but you give it a range of a single day, with filter_data enabled, you'll only get the data for that single day. With it disabled, you'll get all the data in the chunks that the chunk_range overlaps.
+`symbol` is the key for the data you wish to retrieve, `chunk_range` varies by chunker. For DateRange chunker, the chunk_range can be a Pandas DatetimeIndex or it can be an Arctic [DateRange](https://github.com/manahl/arctic/blob/master/arctic/date/_daterange.py#L15) object. DateRange allows you to specify a date range ('2016-01-01', '2016-09-30') with start and end dates, as well as open ended ranges (None, '2016-09-30'). Ranges can be open at either end. A chunk range allows you to limit the data retrieved. Without specifying a chunk_range, you will retrieve all the data for the symbol. `filter_data` is not something you'd commonly want to modify. By default, if you give it a chunk_range you'll ONLY receive data included in that range, even if the range is smaller than a chunk size. `filter_data` tells Chunkstore to filter the data from the chunk(s) by the chunk_range even further (if possible). For example: if data is stored monthly, but you give it a range of a single day, with filter_data enabled, you'll only get the data for that single day. With it disabled, you'll get all the data in the chunks that the chunk_range overlaps.
 
-````
+```
 df = DataFrame(data={'data': [100, 200, 300]},
                index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
                                              (dt(2016, 1, 2), 1),
@@ -100,12 +100,12 @@ date       id
 2016-01-01 1    100
 2016-01-02 1    200
 2016-01-03 1    300
-````
+```
 
-There are other ways to write data. Chunkstore supports ````append```` and ````update```` as well. The main difference between the two is that update is idempotent while append is not. If you continually append the same data N times, you'll get N copies of that data in the dataframe. Append only allows you to add data, it will not modify any data already written. Update is idempotent, and does allow you to modify already written data. Whereas append simply finds a chunk, and adds new data to it, update finds a chunk and replaces data in it with the new data. Let's take a look at some examples.
+There are other ways to write data. Chunkstore supports `append` and `update` as well. The main difference between the two is that update is idempotent while append is not. If you continually append the same data N times, you'll get N copies of that data in the dataframe. Append only allows you to add data, it will not modify any data already written. Update is idempotent, and does allow you to modify already written data. Whereas append simply finds a chunk, and adds new data to it, update finds a chunk and replaces data in it with the new data. Let's take a look at some examples.
 
 
-````
+```
 df = DataFrame(data={'data': [100, 200, 300]},
                index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
                                              (dt(2016, 1, 2), 1),
@@ -125,12 +125,12 @@ date       id
 2016-01-02 1    200
 2016-01-03 1    300
 
-````
+```
 
-If we take the above symbol, ````test```` and append data, we should see the data replicated as many times as we append
+If we take the above symbol, `test` and append data, we should see the data replicated as many times as we append
 
 
-````
+```
 lib.append('test', df)
 lib.append('test', df)
 lib.read('test')
@@ -148,12 +148,12 @@ date       id
 2016-01-03 1    300
            1    300
            1    300
-````
+```
 
 As expected, we have the data from the original write, and then two more copies of the data. If we do the same exercise with update, you'll notice a big difference.
 
 
-````
+```
 lib.write('test', df, chunk_size='M')
 lib.read('test')
 
@@ -177,11 +177,11 @@ date       id
 2016-01-01 1    100
 2016-01-02 1    200
 2016-01-03 1    300
-````
+```
 
 Lets try that again,  but update with different data
 
-````
+```
 lib.read('test')
 
 [OUT]
@@ -204,16 +204,16 @@ lib.read('test')
                data
 date       id      
 2016-01-15 1     15
-````
+```
 
-In its most basic form, ````update```` replaces chunks in Mongo with chunks in the new data. All the old chunks are deleted and replaced.
+In its most basic form, `update` replaces chunks in Mongo with chunks in the new data. All the old chunks are deleted and replaced.
 
-Let's take a look at the arguments that ````append```` and ````update```` take.
+Let's take a look at the arguments that `append` and `update` take.
 
-````append: symbol, item````
+`append: symbol, item`
 
 Append is quite simple - it takes a symbol name to append to, and item to append.
 
-````update: symbol, item, chunk_range=None, upsert=False, **kwargs````
+`update: symbol, item, chunk_range=None, upsert=False, **kwargs`
 
-Update similarly takes a symbol and item, but has several optional arguments. ``chunk_range``
+Update similarly takes a symbol and item, but has several optional arguments. `chunk_range`
