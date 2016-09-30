@@ -34,22 +34,23 @@ lib.write('symbol_name', df)
 # [Read](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L176)
 
 ```
-     read(self, symbol, chunk_range=None, filter_data=True, **kwargs):
-        Reads data for a given symbol from the database.
-        Parameters
-        ----------
-        symbol: str
-            the symbol to retrieve
-        chunk_range: object
-            corresponding range object for the specified chunker (for
-            DateChunker it is a DateRange object or a DatetimeIndex, 
-            as returned by pandas.date_range
-        filter_data: boolean
-            perform chunk level filtering on the data (see filter in _chunker)
-            only applicable when chunk_range is specified
-        kwargs: ?
-            values passed to the serializer. Varies by serializer
-        Returns
-        -------
-        DataFrame or Series
+read(self, symbol, chunk_range=None, filter_data=True, **kwargs):
+    Reads data for a given symbol from the database.
+    
+    Parameters
+    ----------
+    symbol: str
+        the symbol to retrieve
+    chunk_range: object
+        corresponding range object for the specified chunker (for
+        DateChunker it is a DateRange object or a DatetimeIndex, 
+        as returned by pandas.date_range
+    filter_data: boolean
+        perform chunk level filtering on the data (see filter in _chunker)
+        only applicable when chunk_range is specified
+    kwargs: ?
+        values passed to the serializer. Varies by serializer
+    Returns
+    -------
+    DataFrame or Series
 ```
