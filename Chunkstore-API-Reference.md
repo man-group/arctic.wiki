@@ -22,12 +22,12 @@ write(self, symbol, item, chunker=DateChunker(), **kwargs)
 Example usage:
 
 ```
-dr = pd.date_range(start='2010-01-01', periods=1000, freq='D')
-df = DataFrame(data={'data': np.random.randint(0, 100, size=1000), 
-                     'date': dr
-                    })
+>>> dr = pd.date_range(start='2010-01-01', periods=1000, freq='D')
+>>> df = DataFrame(data={'data': np.random.randint(0, 100, size=1000), 
+                         'date': dr
+                        })
 
-lib.write('symbol_name', df, chunk_size='M')
+>>> lib.write('symbol_name', df, chunk_size='M')
 
 ```
 
