@@ -11,24 +11,24 @@ Chunkstore also supports pluggable chunkers. A chunker takes the dataframe and c
 
 # Using Chunkstore
 
-```
+`
 from arctic import CHUNK_STORE, Arctic
 
 a = Arctic(‘localhost’)
 a.initialize_library(‘chunkstore', lib_type=CHUNK_STORE)
 lib = a[‘chunkstore’]
-```
+`
 
-At this point you have an empty Chunkstore library. You can write data to it several ways. The most basic is to use the ```write``` method. [Write](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L230) takes the following arguments:
+At this point you have an empty Chunkstore library. You can write data to it several ways. The most basic is to use the `write` method. [Write](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L230) takes the following arguments:
 
-```symbol, item, chunker=DateChunker(), **kwargs```
+`symbol, item, chunker=DateChunker(), **kwargs`
 
-````symbol```` is the name that is used to store/retrieve the data in Arctic. ````item```` is the dataframe/series. If you wish to change the chunker type, you can use the keyword arg ````chunker```` to specify a new chunker. Optional keyword args are passed on to the chunker. For the case of DateRange chunker, you can specify a ````chunk_size```` (D, M, or Y).
+`symbol` is the name that is used to store/retrieve the data in Arctic. `item` is the dataframe/series. If you wish to change the chunker type, you can use the keyword arg `chunker` to specify a new chunker. Optional keyword args are passed on to the chunker. For the case of DateRange chunker, you can specify a `chunk_size` (D, M, or Y).
 
-````write```` is designed to write and replace data. If you write symbol ````test```` with one dataset and write it again with another, the original data will be overwritten.
+`write` is designed to write and replace data. If you write symbol `test` with one dataset and write it again with another, the original data will be overwritten.
 
 
-````
+`
 from pandas import DataFrame, MultiIndex
 from datetime import datetime as dt
 
@@ -66,13 +66,13 @@ date       id
 2016-01-01 1    100
 2016-01-02 1    200
 2016-01-03 1    300
-````
+`
 
-We've also introduced the ````read```` method here. Read takes the following arguments:
+We've also introduced the `read` method here. Read takes the following arguments:
 
-````symbol, chunk_range=None, filter_data=True, **kwargs````
+`symbol, chunk_range=None, filter_data=True, **kwargs`
 
-````symbol```` is the key for the data you wish to retrieve, ````chunk_range```` varies by chunker. For DateRange chunker, the chunk_range can be a Pandas DatetimeIndex or it can be an Arctic [DateRange](https://github.com/manahl/arctic/blob/master/arctic/date/_daterange.py#L15) object. DateRange allows you to specify a date range ('2016-01-01', '2016-09-30') with start and end dates, as well as open ended ranges (None, '2016-09-30'). Ranges can be open at either end. A chunk range allows you to limit the data retrieved. Without specifying a chunk_range, you will retrieve all the data for the symbol. ````filter_data```` is not something you'd commonly want to modify. By default, if you give it a chunk_range you'll ONLY receive data included in that range, even if the range is smaller than a chunk size. ````filter_data```` tells Chunkstore to filter the data from the chunk(s) by the chunk_range even further (if possible). For example: if data is stored monthly, but you give it a range of a single day, with filter_data enabled, you'll only get the data for that single day. With it disabled, you'll get all the data in the chunks that the chunk_range overlaps.
+`symbol` is the key for the data you wish to retrieve, `chunk_range` varies by chunker. For DateRange chunker, the chunk_range can be a Pandas DatetimeIndex or it can be an Arctic [DateRange](https://github.com/manahl/arctic/blob/master/arctic/date/_daterange.py#L15) object. DateRange allows you to specify a date range ('2016-01-01', '2016-09-30') with start and end dates, as well as open ended ranges (None, '2016-09-30'). Ranges can be open at either end. A chunk range allows you to limit the data retrieved. Without specifying a chunk_range, you will retrieve all the data for the symbol. ````filter_data```` is not something you'd commonly want to modify. By default, if you give it a chunk_range you'll ONLY receive data included in that range, even if the range is smaller than a chunk size. `filter_data` tells Chunkstore to filter the data from the chunk(s) by the chunk_range even further (if possible). For example: if data is stored monthly, but you give it a range of a single day, with filter_data enabled, you'll only get the data for that single day. With it disabled, you'll get all the data in the chunks that the chunk_range overlaps.
 
 ````
 df = DataFrame(data={'data': [100, 200, 300]},
