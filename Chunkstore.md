@@ -271,11 +271,11 @@ date       id
 
 lib.read('test')
 ---------------------------------------------------------------------------
-NoDataFoundException                      Traceback (most recent call last)
-<ipython-input-52-21ce5565edc7> in <module>()
+NoDataFoundException                      
+Traceback (most recent call last)
 ----> 1 lib.read('test')
 
-/arctic/arctic/chunkstore/chunkstore.py in read(self, symbol, chunk_range, filter_data, **kwargs)
+arctic/chunkstore/chunkstore.py in read(self, symbol, chunk_range, filter_data, **kwargs)
     199         sym = self._get_symbol_info(symbol)
     200         if not sym:
 --> 201             raise NoDataFoundException('No data found for %s' % (symbol))
