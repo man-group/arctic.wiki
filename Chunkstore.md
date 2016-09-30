@@ -253,4 +253,61 @@ Note that the `chunk_range` specified on the update did not match all the dateti
 The other optional arguments, `upsert` and `**kwargs` are only used when `upsert` is true. If `upsert` is false, and `symbol` does not exist, an exception will be raised. If `upsert` is true, and a symbol does not exist, `write` will be called with 'symbol`, 'item` and `**kwargs`. This means you can specify the same args in `**kwargs` that you would for a write (`chunker`, etc).
 
 
-Now that we've covered how to read
+# Renaming and Deleting Data in Chunkstore
+
+You can also `delete` and `rename` symbols in Chunkstore. `rename` works as you might expect - You give it a symbol name that you want to rename, and you give it the new symbol name.
+
+```
+lib.rename('test', 'new_name')
+lib.read('new_name')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1     15
+
+
+lib.read('test')
+---------------------------------------------------------------------------
+NoDataFoundException                      Traceback (most recent call last)
+<ipython-input-52-21ce5565edc7> in <module>()
+----> 1 lib.read('test')
+
+/arctic/arctic/chunkstore/chunkstore.py in read(self, symbol, chunk_range, filter_data, **kwargs)
+    199         sym = self._get_symbol_info(symbol)
+    200         if not sym:
+--> 201             raise NoDataFoundException('No data found for %s' % (symbol))
+    202 
+    203         spec = {SYMBOL: symbol,
+
+NoDataFoundException: No data found for test
+```
+
+Once a symbol is renamed, the old symbol ceases to exist. Delete also works as you might expect, except it also allows you to delete data within a chunk_range as opposed to deleting an entire symbol.
+
+```
+lib.delete('new_name')
+lib.write('new_name', df)
+lib.read('new_name')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+
+
+lib.delete('new_name', pd.date_range('2016-01-02', '2016-01-02'))
+lib.read('new_name')
+
+[OUT]
+
+               data
+date       id      
+2016-01-01 1    100
+2016-01-03 1    300
+```
