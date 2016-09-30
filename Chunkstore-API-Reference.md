@@ -22,11 +22,12 @@ write(self, symbol, item, chunker=DateChunker(), **kwargs)
 Example usage:
 
 ```
+dr = pd.date_range(start='2010-01-01', periods=1000, freq='D')
 df = DataFrame(data={'data': np.random.randint(0, 100, size=1000), 
-                     'date': [dt(2015, 1, 1)] * 1000
+                     'date': dr
                     })
 
-lib.write('symbol_name', df)
+lib.write('symbol_name', df, chunk_size='M')
 
 ```
 
@@ -53,4 +54,45 @@ read(self, symbol, chunk_range=None, filter_data=True, **kwargs):
     Returns
     -------
     DataFrame or Series
+```
+
+Example usage:
+
+```
+
+>>> dr = pd.date_range(start='2010-01-01', periods=1000, freq='D')
+>>> df = DataFrame(data={'data': np.random.randint(0, 100, size=1000), 
+                         'date': dr
+                        })
+
+>>> lib.write('symbol_name', df, chunk_size='M')
+>>> lib.read('symbol_name', chunk_range=pd.date_range('2012-09-01', '2016-01-01'))
+    data       date
+0     61 2012-09-01
+1     69 2012-09-02
+2     96 2012-09-03
+3     23 2012-09-04
+4     66 2012-09-05
+5     54 2012-09-06
+6     21 2012-09-07
+7     92 2012-09-08
+8     95 2012-09-09
+9     24 2012-09-10
+10    87 2012-09-11
+11    33 2012-09-12
+12    59 2012-09-13
+13    54 2012-09-14
+14    48 2012-09-15
+15    67 2012-09-16
+16    73 2012-09-17
+17    72 2012-09-18
+18     6 2012-09-19
+19    24 2012-09-20
+20     8 2012-09-21
+21    50 2012-09-22
+22    40 2012-09-23
+23    45 2012-09-24
+24     8 2012-09-25
+25    73 2012-09-26
+
 ```
