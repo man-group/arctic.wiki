@@ -318,6 +318,32 @@ date       id
 Other methods on Chunkstore include:
    * `list_symbols()`
    * `get_info(symbol)`
-   * `get_chunk_ranges(self, symbol, chunk_range=None, reverse=False)`
-   * `iterator(self, symbol, chunk_range=None)`
-   * `reverse_iterator(self, symbol, chunk_range=None)`
+   * `get_chunk_ranges(symbol, chunk_range=None, reverse=False)`
+   * `iterator(symbol, chunk_range=None)`
+   * `reverse_iterator(symbol, chunk_range=None)`
+
+`list_symbols` list all the symbols in the current library.
+
+```
+ lib.list_symbols()
+
+[OUT]
+[u'new_name']
+
+```
+
+`get_info` returns a dictionary of metadata and information about the symbol, without having to read back any of the chunked data.
+
+```
+lib.get_info('new_name')
+
+[OUT]
+
+{'chunk_count': 2,
+ 'chunk_size': u'D',
+ 'chunker': u'date',
+ 'len': 2,
+ 'metadata': {u'columns': [u'date', u'id', u'data']},
+ 'serializer': u'FrameToArray'}
+
+```
