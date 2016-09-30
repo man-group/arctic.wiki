@@ -215,3 +215,5 @@ Let's take a look at the arguments that ````append```` and ````update```` take.
 Append is quite simple - it takes a symbol name to append to, and item to append.
 
 ````update: symbol, item, chunk_range=None, upsert=False, **kwargs````
+
+Update similarly takes a symbol and item, but has several optional arguments. ``chunk_range``
