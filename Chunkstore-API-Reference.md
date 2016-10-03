@@ -42,6 +42,19 @@ date       id
 
 ```
 
+# [get_chunk_ranges](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L452)
+```
+get_chunk_ranges(symbol, chunk_range=None, reverse=False)
+    Returns a generator of (Start, End) tuples for each chunk in the symbol
+
+    Parameters
+    ----------
+    symbol: str
+        the symbol for the given item in the DB
+    chunk_range: None, or a range object
+        allows you to subset the chunks by range
+    reverse: boolean
+```
 
 # [get_info](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L431)
 ```
