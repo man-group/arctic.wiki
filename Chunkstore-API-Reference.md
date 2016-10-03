@@ -13,6 +13,36 @@ append(symbol, item)
         the data to append
 ```
 
+# [delete](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L102)
+```
+delete(self, symbol, chunk_range=None)
+    Delete all chunks for a symbol, or optionally, chunks within a range
+    
+    Parameters
+    ----------
+    symbol : str
+        symbol name for the item
+    chunk_range: range object
+        a date range to delete
+```
+Example usage:
+
+```
+>>> lib.read('test')
+               data
+date       id      
+2016-01-01 1    100
+2016-01-03 1    300
+
+>>> lib.delete('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'))
+>>> lib.read('test')
+               data
+date       id      
+2016-01-03 1    300
+
+```
+
+
 # [get_info](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L431)
 ```
 get_info(symbol)
@@ -22,6 +52,17 @@ get_info(symbol)
     ----------
     symbol: str
         the symbol for the given item in the DB
+```
+
+# [list_symbols](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L138)
+```
+list_symbols()
+    Returns all symbols in the library
+
+    Returns
+    -------
+    list of str
+
 ```
 
 # [read](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L176)
@@ -86,46 +127,6 @@ Example usage:
 23    45 2012-09-24
 24     8 2012-09-25
 25    73 2012-09-26
-
-```
-
-# [delete](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L102)
-```
-delete(self, symbol, chunk_range=None)
-    Delete all chunks for a symbol, or optionally, chunks within a range
-    
-    Parameters
-    ----------
-    symbol : str
-        symbol name for the item
-    chunk_range: range object
-        a date range to delete
-```
-Example usage:
-
-```
->>> lib.read('test')
-               data
-date       id      
-2016-01-01 1    100
-2016-01-03 1    300
-
->>> lib.delete('test', chunk_range=pd.date_range('2016-01-01', '2016-01-01'))
->>> lib.read('test')
-               data
-date       id      
-2016-01-03 1    300
-
-```
-
-# [list_symbols](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L138)
-```
-list_symbols()
-    Returns all symbols in the library
-
-    Returns
-    -------
-    list of str
 
 ```
 
