@@ -140,7 +140,7 @@ list_symbols()
 
 # [rename](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L151)
 ```
-rename()
+rename(from_symbol, to_symbol)
     Rename a symbol
 
     Parameters
