@@ -128,7 +128,6 @@ date       id
 
 # [list_symbols](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L138)
 ```
-
 list_symbols()
     Returns all symbols in the library
 
@@ -141,7 +140,6 @@ list_symbols()
 
 # [rename](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L151)
 ```
-
 rename()
     Rename a symbol
 
