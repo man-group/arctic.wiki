@@ -1,5 +1,5 @@
 # [append](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L376)
-```python
+```
 append(symbol, item)
     Appends data from item to symbol's data in the database.
 
@@ -15,7 +15,7 @@ append(symbol, item)
 
 Example usage:
 
-```
+```python
 >>> df = DataFrame(data={'data': [100, 200, 300]},
                   index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
                                                 (dt(2016, 1, 2), 1),
