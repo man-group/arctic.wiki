@@ -54,6 +54,10 @@ get_chunk_ranges(symbol, chunk_range=None, reverse=False)
     chunk_range: None, or a range object
         allows you to subset the chunks by range
     reverse: boolean
+
+    Returns
+    -------
+    list of str
 ```
 
 # [get_info](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L431)
@@ -65,6 +69,10 @@ get_info(symbol)
     ----------
     symbol: str
         the symbol for the given item in the DB
+
+    Returns
+    -------
+    dictionary
 ```
 
 # [list_symbols](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L138)
@@ -97,6 +105,7 @@ read(symbol, chunk_range=None, filter_data=True, **kwargs)
         only applicable when chunk_range is specified
     kwargs: ?
         values passed to the serializer. Varies by serializer
+
     Returns
     -------
     DataFrame or Series
