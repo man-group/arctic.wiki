@@ -75,6 +75,23 @@ get_info(symbol)
     dictionary
 ```
 
+# [iterator](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L477)
+```
+iterator(symbol, chunk_range=None):
+    Returns a generator that accesses each chunk in ascending order
+
+    Parameters
+    ----------
+    symbol: str
+        the symbol for the given item in the DB
+    chunk_range: None, or a range object
+        allows you to subset the chunks by range
+
+    Returns
+    -------
+    generator
+```
+
 # [list_symbols](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L138)
 ```
 list_symbols()
@@ -165,6 +182,24 @@ rename(from_symbol, to_symbol)
     to_symbol: str
         the new symbol name
 ```
+
+# [reverse_iterator](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L498)
+```
+reverse_iterator(symbol, chunk_range=None):
+    Returns a generator that accesses each chunk in descending order
+
+    Parameters
+    ----------
+    symbol: str
+        the symbol for the given item in the DB
+    chunk_range: None, or a range object
+        allows you to subset the chunks by range
+
+    Returns
+    -------
+    generator
+```
+
 
 # [update](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L394)
 ```
