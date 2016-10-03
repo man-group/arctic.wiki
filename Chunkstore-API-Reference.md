@@ -95,6 +95,15 @@ get_chunk_ranges(symbol, chunk_range=None, reverse=False)
     list of str
 ```
 
+Example usage:
+
+```
+>>> list(lib.get_chunk_ranges('new_name'))
+[('2016-01-01', '2016-01-01'), ('2016-01-03', '2016-01-03')]
+
+```
+
+
 # [get_info](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L431)
 ```
 get_info(symbol)
