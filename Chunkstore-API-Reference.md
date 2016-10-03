@@ -111,7 +111,7 @@ Example usage:
 
 ```
 
-# [Delete](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L102)
+# [delete](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L102)
 ```
 delete(self, symbol, chunk_range=None)
     Delete all chunks for a symbol, or optionally, chunks within a range
@@ -163,4 +163,30 @@ rename(from_symbol, to_symbol)
         the existing symbol that will be renamed
     to_symbol: str
         the new symbol name
+```
+
+# [update](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L394)
+```
+update(symbol, item, chunk_range=None, upsert=False, **kwargs)
+    Overwrites data in DB with data in item for the given symbol.
+
+    Is idempotent
+
+    Parameters
+    ----------
+    symbol: str
+        the symbol for the given item in the DB
+    item: DataFrame or Series
+        the data to update
+    chunk_range: None, or a range object
+        If a range is specified, it will clear/delete the data within the
+        range and overwrite it with the data in item. This allows the user
+        to update with data that might only be a subset of the
+        original data.
+    upsert: bool
+        if True, will write the data even if the symbol does not exist.
+    kwargs:
+        optional keyword args passed to write during an upsert. Includes:
+        chunk_size
+        chunker
 ```
