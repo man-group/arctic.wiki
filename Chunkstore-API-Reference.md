@@ -92,7 +92,7 @@ get_chunk_ranges(symbol, chunk_range=None, reverse=False)
 
     Returns
     -------
-    list of str
+    generator
 ```
 
 Example usage:
