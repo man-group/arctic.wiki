@@ -13,38 +13,16 @@ append(symbol, item)
         the data to append
 ```
 
-# [write](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L230)
+# [get_info](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L431)
 ```
-write(self, symbol, item, chunker=DateChunker(), **kwargs)
-    Writes data from item to symbol in the database
-  
+get_info(symbol)
+    Returns information about the symbol, in a dictionary
+
     Parameters
     ----------
     symbol: str
-        the symbol that will be used to reference the written data
-    item: Dataframe or Series
-        the data to write the database
-    chunker: Object of type Chunker
-        A chunker that chunks the data in item
-    kwargs:
-        optional keyword args that are passed to the chunker. Includes:
-        chunk_size:
-            used by chunker to break data into discrete chunks.
-            see specific chunkers for more information about this param.
+        the symbol for the given item in the DB
 ```
-
-Example usage:
-
-```
->>> dr = pd.date_range(start='2010-01-01', periods=1000, freq='D')
->>> df = DataFrame(data={'data': np.random.randint(0, 100, size=1000), 
-                         'date': dr
-                        })
-
->>> lib.write('symbol_name', df, chunk_size='M')
-
-```
-
 
 # [read](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L176)
 
@@ -190,3 +168,37 @@ update(symbol, item, chunk_range=None, upsert=False, **kwargs)
         chunk_size
         chunker
 ```
+
+
+# [write](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L230)
+```
+write(symbol, item, chunker=DateChunker(), **kwargs)
+    Writes data from item to symbol in the database
+  
+    Parameters
+    ----------
+    symbol: str
+        the symbol that will be used to reference the written data
+    item: Dataframe or Series
+        the data to write the database
+    chunker: Object of type Chunker
+        A chunker that chunks the data in item
+    kwargs:
+        optional keyword args that are passed to the chunker. Includes:
+        chunk_size:
+            used by chunker to break data into discrete chunks.
+            see specific chunkers for more information about this param.
+```
+
+Example usage:
+
+```
+>>> dr = pd.date_range(start='2010-01-01', periods=1000, freq='D')
+>>> df = DataFrame(data={'data': np.random.randint(0, 100, size=1000), 
+                         'date': dr
+                        })
+
+>>> lib.write('symbol_name', df, chunk_size='M')
+
+```
+
