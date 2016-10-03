@@ -15,7 +15,7 @@ append(symbol, item)
 
 # [delete](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L102)
 ```
-delete(self, symbol, chunk_range=None)
+delete(symbol, chunk_range=None)
     Delete all chunks for a symbol, or optionally, chunks within a range
     
     Parameters
@@ -68,7 +68,7 @@ list_symbols()
 # [read](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L176)
 
 ```
-read(self, symbol, chunk_range=None, filter_data=True, **kwargs):
+read(symbol, chunk_range=None, filter_data=True, **kwargs)
     Reads data for a given symbol from the database.
     
     Parameters
