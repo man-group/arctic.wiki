@@ -125,3 +125,30 @@ date       id
 2016-01-03 1    300
 
 ```
+
+# [list_symbols](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L138)
+```
+
+list_symbols()
+    Returns all symbols in the library
+
+    Returns
+    -------
+    list of str
+
+```
+
+
+# [rename](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L151)
+```
+
+rename()
+    Rename a symbol
+
+    Parameters
+    ----------
+    from_symbol: str
+        the existing symbol that will be renamed
+    to_symbol: str
+        the new symbol name
+```
