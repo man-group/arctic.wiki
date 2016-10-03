@@ -13,6 +13,41 @@ append(symbol, item)
         the data to append
 ```
 
+Example usage:
+
+```
+>>> df = DataFrame(data={'data': [100, 200, 300]},
+                  index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
+                                                (dt(2016, 1, 2), 1),
+                                                (dt(2016, 1, 3), 1)],
+                                               names=['date', 'id']))
+
+
+>>> lib.write('test', df, chunk_size='M')
+>>> lib.read('test')
+               data
+date       id      
+2016-01-01 1    100
+2016-01-02 1    200
+2016-01-03 1    300
+
+>>> lib.append('test', df)
+>>> lib.append('test', df)
+>>> lib.read('test')
+               data
+date       id      
+2016-01-01 1    100
+           1    100
+           1    100
+2016-01-02 1    200
+           1    200
+           1    200
+2016-01-03 1    300
+           1    300
+           1    300
+
+```
+
 # [delete](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L102)
 ```
 delete(symbol, chunk_range=None)
