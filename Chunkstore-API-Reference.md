@@ -15,7 +15,7 @@ append(symbol, item)
 
 Example usage:
 
-```python
+```
 >>> df = DataFrame(data={'data': [100, 200, 300]},
                   index=MultiIndex.from_tuples([(dt(2016, 1, 1), 1),
                                                 (dt(2016, 1, 2), 1),
