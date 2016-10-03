@@ -1,6 +1,20 @@
-# [Write](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L230)
+# [append](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L376)
+```
+append(symbol, item)
+    Appends data from item to symbol's data in the database.
+
+    Is not idempotent
+
+    Parameters
+    ----------
+    symbol: str
+        the symbol for the given item in the DB
+    item: DataFrame or Series
+        the data to append
 ```
 
+# [write](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L230)
+```
 write(self, symbol, item, chunker=DateChunker(), **kwargs)
     Writes data from item to symbol in the database
   
@@ -32,7 +46,7 @@ Example usage:
 ```
 
 
-# [Read](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L176)
+# [read](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L176)
 
 ```
 read(self, symbol, chunk_range=None, filter_data=True, **kwargs):
