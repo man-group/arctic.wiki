@@ -222,7 +222,7 @@ date       id
 Note that the `chunk_range` specified on the update did not match all the datetimeindex of `df2`. We essentially are telling Chunkstore to replace all the data in `chunk_range` with the data in `df2`.
 
 
-The other optional arguments, `upsert` and `**kwargs` are only used when `upsert` is true. If `upsert` is false, and `symbol` does not exist, an exception will be raised. If `upsert` is true, and a symbol does not exist, `write` will be called with 'symbol`, 'item` and `**kwargs`. This means you can specify the same args in `**kwargs` that you would for a write (`chunker`, etc).
+The other optional arguments, `upsert` and `**kwargs` are only used when `upsert` is true. If `upsert` is false, and `symbol` does not exist, an exception will be raised. If `upsert` is true, and a symbol does not exist, `write` will be called with `symbol`, `item` and `**kwargs`. This means you can specify the same args in `**kwargs` that you would for a write (`chunker`, etc).
 
 
 # Renaming and Deleting Data in Chunkstore
