@@ -1,4 +1,4 @@
-Welcome to the arctic wiki!
+## DOCS MOVED TO https://arctic.readthedocs.io/en/latest/
 
 ## Presentations
 
