@@ -14,9 +14,9 @@ Chunkstore also supports pluggable chunkers. A chunker takes the dataframe and c
 ```
 from arctic import CHUNK_STORE, Arctic
 
-a = Arctic(‘localhost’)
-a.initialize_library(‘chunkstore', lib_type=CHUNK_STORE)
-lib = a[‘chunkstore’]
+a = Arctic("localhost")
+a.initialize_library("chunkstore", lib_type=CHUNK_STORE)
+lib = a["chunkstore"]
 ```
 
 At this point you have an empty Chunkstore library. You can write data to it several ways. The most basic is to use the `write` method. [Write](https://github.com/manahl/arctic/blob/master/arctic/chunkstore/chunkstore.py#L230) takes the following arguments:
